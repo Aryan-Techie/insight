@@ -36,6 +36,10 @@ export default (() => {
     )
     const ogImageDefaultPath = `https://${cfg.baseUrl}/static/og-image.png`
 
+    // This site is an archive. Imported posts are excerpts of articles on aryantechie.com, so they
+    // forward there; every other page stays readable but out of search results.
+    const originalUrl = fileData.frontmatter?.original_url as string | undefined
+
     return (
       <head>
         <title>{title}</title>
@@ -52,6 +56,14 @@ export default (() => {
         )}
         <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossOrigin="anonymous" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        {originalUrl ? (
+          <>
+            <link rel="canonical" href={originalUrl} />
+            <meta httpEquiv="refresh" content={`0; url=${originalUrl}`} />
+          </>
+        ) : (
+          <meta name="robots" content="noindex, follow" />
+        )}
 
         <meta name="og:site_name" content={cfg.pageTitle}></meta>
         <meta property="og:title" content={title} />
